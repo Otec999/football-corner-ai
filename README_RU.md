@@ -1,3 +1,5 @@
+[English](README.md) · **Русский** · [Azərbaycan](README_AZ.md)
+
 # ⚽ Football Corner Intelligence Bot
 
 > **AI-движок анализа угловых ударов**
@@ -15,6 +17,9 @@
 
 ### 🎯 Возможности
 
+- **Автоматический сбор данных из интернета** — Поиск команд, статистики и H2H через API-Football
+- **Демо-режим с 50 командами** — Встроенная база топ-клубов из 7 лиг с предзагруженной статистикой
+- **Живые матчи на сегодня** — Автоматическое получение списка актуальных матчей
 - **Глубокий анализ матча** — Оценка 6 ключевых факторов (сила команды, форма, история встреч, тактика, контекст, состав)
 - **Генерация сигналов** — Прогнозы угловых с оценкой уверенности для 5 рынков
 - **Умная аргументация** — Каждый сигнал сопровождается понятным объяснением
@@ -62,6 +67,51 @@
 
 ---
 
+## 🌐 Автоматический сбор данных
+
+### FootballDataCollector
+
+Система поддерживает **3 источника** данных:
+
+1. **API-Football** (бесплатный, 100 запросов/день) — поиск команд, статистика, H2H
+2. **FlashScore** — парсинг в реальном времени (резервный источник)
+3. **Football-data.org** — альтернативный API
+
+При отсутствии интернета или исчерпании лимита API автоматически включается **DemoDataProvider**.
+
+### DemoDataProvider (50 команд)
+
+Встроенная база данных **50 топ-клубов** из 7 лиг:
+
+| Лига | Команды |
+|------|---------|
+| 🇪🇸 **La Liga** | Real Madrid, Barcelona, Atlético Madrid, Valencia, Sevilla, Real Sociedad, Athletic Bilbao, Villarreal, Real Betis, Getafe, Granada, Alavés |
+| 🏴󠁧󠁢󠁥󠁮󠁧󠁿 **Premier League** | Manchester City, Arsenal, Liverpool, Chelsea, Manchester United, Tottenham, Aston Villa, Brentford, Fulham |
+| 🇩🇪 **Bundesliga** | Bayern Munich, Borussia Dortmund, Bochum, Hoffenheim |
+| 🇮🇹 **Serie A** | AC Milan, Juventus, Inter Milan, Roma, Napoli, Lazio, Fiorentina, Monza, Cagliari, Empoli |
+| 🇫🇷 **Ligue 1** | PSG, Lyon, Marseille, Monaco, Strasbourg, Lille, Nice, Reims, Brest |
+| 🇳🇱 **Eredivisie** | Ajax, Feyenoord, PSV |
+| 🇵🇹 **Liga Portugal** | Benfica, Porto, Sporting |
+
+**18 пар H2H** с реальными данными включают:
+- El Clásico (Real Madrid vs Barcelona)
+- Der Klassiker (Bayern vs Dortmund)
+- Derby della Madonnina (AC Milan vs Inter)
+- Derby della Mole (Juventus vs Inter)
+- Le Classique (PSG vs Marseille)
+- De Klassieker (Ajax vs Feyenoord)
+- O Clássico (Benfica vs Porto)
+- И другие
+
+### Live Matches
+
+Модуль `LiveMatchFetcher` автоматически получает матчи на сегодня/завтра:
+- Через API-Football
+- Через OpenLigaDB (бесплатно)
+- Резервные матчи популярных лиг при отсутствии интернета
+
+---
+
 ## 🚀 Установка
 
 ### Требования
@@ -73,7 +123,7 @@
 
 ```bash
 # 1. Клонируйте репозиторий
-git clone https://github.com/YOUR_USERNAME/football-corner-ai.git
+git clone https://github.com/Otec999/football-corner-ai.git
 cd football-corner-ai
 
 # 2. Установите зависимости
@@ -95,6 +145,16 @@ python main.py
 4. Нажмите **"🚀 RUN INTELLIGENCE ANALYSIS"**
 5. Просмотрите результаты на вкладках правой панели
 
+### Автоматический сбор данных (режим онлайн)
+
+1. Введите названия команд (например, "Real Madrid", "Barcelona")
+2. Нажмите **"🌐 Collect Data From Internet"**
+3. Система автоматически найдёт:
+   - Статистику команд через API
+   - Историю встреч (H2H)
+   - Контекст матча (турнир, важность)
+4. Нажмите **"🚀 RUN INTELLIGENCE ANALYSIS"**
+
 ### Ручной ввод
 
 1. Введите турнир, команды и тур
@@ -103,7 +163,15 @@ python main.py
 4. Добавьте данные истории встреч (если доступны)
 5. Настройте контекст матча (дерби, кубок и т.д.)
 6. Укажите информацию о составе
-7. Нажмите "Analyze"!
+7. Нажмите **"Analyze"**!
+
+### Настройка API ключей (опционально)
+
+Для получения реальных данных из интернета:
+
+1. Зарегистрируйтесь на [api-football.com](https://www.api-football.com/) (бесплатно, 100 запросов/день)
+2. Вставьте ключ API в панели Config → **"API Keys"**
+3. ИЛИ используйте встроенный демо-ключ (уже установлен)
 
 ### Настройка Telegram (опционально)
 
@@ -111,7 +179,7 @@ python main.py
 2. Скопируйте токен бота
 3. Узнайте ID вашего чата
 4. Введите данные в панели Config
-5. Нажмите "Test Telegram Connection"
+5. Нажмите **"Test Telegram Connection"**
 
 ---
 
@@ -119,9 +187,11 @@ python main.py
 
 ```
 football-corner-ai/
-├── core/                      # Аналитический движок
+├── core/                      # Аналитический движок и сбор данных
 │   ├── __init__.py            # Экспорт пакета
 │   ├── analysis_engine.py     # Логика AI-анализа
+│   ├── data_collector.py      # Сбор данных (API + демо-база 50 команд)
+│   ├── live_matches.py        # Получение живых матчей на сегодня
 │   └── telegram_bot.py        # Интеграция с Telegram
 ├── data/
 │   └── presets.py             # Предварительно настроенные матчи
@@ -138,7 +208,7 @@ football-corner-ai/
 
 Движок имитирует мыслительный процесс футбольного аналитика:
 
-1. **Сбор данных** → Собирает всю доступную статистику
+1. **Сбор данных** → Автоматически из интернета или из встроенной базы: собирает всю доступную статистику
 2. **Анализ факторов** → Каждый фактор оценивается независимо
 3. **Взвешенный расчет** → Факторы комбинируются с настраиваемыми весами
 4. **Корректировка контекста** → Ситуация матча изменяет прогнозы
@@ -181,6 +251,7 @@ football-corner-ai/
 - Предлагать улучшения
 - Добавлять пресеты матчей
 - Улучшать аналитический движок
+- Добавлять новые команды в демо-базу
 
 ---
 
