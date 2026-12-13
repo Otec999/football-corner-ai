@@ -1,3 +1,5 @@
+<img src="./assets/banner.svg" width="100%" alt="Football Corner">
+
 **English** · [Русский](README_RU.md) · [Azərbaycan](README_AZ.md)
 
 <!-- ============================================================ -->

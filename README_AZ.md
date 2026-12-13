@@ -1,3 +1,5 @@
+<img src="./assets/banner.svg" width="100%" alt="Football Corner">
+
 [English](README.md) · [Русский](README_RU.md) · **Azərbaycan**
 
 # ⚽ Football Corner Intelligence Bot
